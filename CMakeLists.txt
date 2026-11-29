@@ -33,8 +33,8 @@ juce_add_plugin(TrailerHorn
 juce_generate_juce_header(TrailerHorn)
 
 target_sources(TrailerHorn PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    PluginProcessor.cpp
+    PluginEditor.cpp)
 
 target_compile_definitions(TrailerHorn PUBLIC
     JUCE_WEB_BROWSER=0
