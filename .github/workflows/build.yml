@@ -1,0 +1,19 @@
+name: Build Trailer Horn VST3
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --target TrailerHorn_VST3 --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrailerHorn-VST3-Windows
+          path: build/TrailerHorn_artefacts/Release/VST3/
